@@ -12,15 +12,15 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.verify
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Before
-import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.extension.ExtendWith
+import org.robolectric.junit.jupiter.RobolectricExtension
 
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 @Suppress("LibraryEntitiesShouldNotBePublic")
 class AuthTabInternalClientUnitTest {
 
@@ -32,7 +32,7 @@ class AuthTabInternalClientUnitTest {
     private lateinit var url: Uri
     private lateinit var launcher: ActivityResultLauncher<Intent>
 
-    @Before
+    @BeforeEach
     fun setUp() {
         clearAllMocks()
         authTabBuilder = mockk(relaxed = true)

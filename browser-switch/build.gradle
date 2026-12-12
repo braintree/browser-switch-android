@@ -26,7 +26,7 @@ android {
 
     kotlin {
         jvmToolchain {
-            languageVersion.set(JavaLanguageVersion.of("11"))
+            languageVersion.set(JavaLanguageVersion.of("17"))
         }
     }
 
@@ -34,6 +34,9 @@ android {
     testOptions {
         unitTests {
             includeAndroidResources = true
+            all {
+                useJUnitPlatform()
+            }
         }
     }
 
@@ -45,15 +48,23 @@ android {
     }
 }
 
+// org.robolectric:junit-platform is compiled for Java 17, so unit tests must target 17.
+// The library itself still targets Java 11 (compileOptions / jvmTarget).
+afterEvaluate {
+    tasks.withType(JavaCompile).matching { it.name.contains("UnitTest") }.configureEach {
+        options.release.set(17)
+    }
+}
+
 dependencies {
     implementation deps.annotation
     implementation deps.appcompat
     implementation deps.browser
 
-    testImplementation deps.junit
     testImplementation deps.mockitoCore
     testImplementation deps.jsonassert
     testImplementation deps.robolectric
+    testImplementation deps.robolectricJunitPlatform
     testImplementation deps.mockk
 }
 
