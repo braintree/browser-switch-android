@@ -1,0 +1,34 @@
+// Shared configuration for Android library modules.
+// Apply alongside the Android library and Kotlin plugins; per-module settings
+// (namespace, toolchain, etc.) stay in the module's build.gradle.
+
+plugins.withId('com.android.library') {
+    android {
+        compileSdk rootProject.compileSdkVersion
+
+        defaultConfig {
+            minSdkVersion rootProject.minSdkVersion
+            targetSdkVersion rootProject.targetSdkVersion
+
+            testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        }
+
+        testOptions {
+            unitTests {
+                includeAndroidResources = true
+                all {
+                    useJUnitPlatform()
+                }
+            }
+        }
+
+        compileOptions {
+            sourceCompatibility rootProject.ext.versions.javaSourceCompatibility
+            targetCompatibility rootProject.ext.versions.javaTargetCompatibility
+        }
+
+        kotlinOptions {
+            jvmTarget = rootProject.ext.versions.javaTargetCompatibility.toString()
+        }
+    }
+}
