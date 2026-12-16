@@ -1,5 +1,8 @@
 package com.braintreepayments.api;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -12,24 +15,22 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.net.Uri;
 
-import junit.framework.TestCase;
-
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.robolectric.RobolectricTestRunner;
+import org.robolectric.junit.jupiter.RobolectricExtension;
 
 import java.util.Collections;
 
-@RunWith(RobolectricTestRunner.class)
-public class BrowserSwitchInspectorUnitTest extends TestCase {
+@ExtendWith(RobolectricExtension.class)
+public class BrowserSwitchInspectorUnitTest {
 
     private Context context;
 
     private PackageManager packageManager;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         context = mock(Context.class);
         packageManager = mock(PackageManager.class);
